@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
 
 public class Node
@@ -28,10 +26,12 @@ public class Node
         MatrixNode = matrixNode;
         X = x;
         Y = y;
-        BuildAuxMatrix(this);
         Pruned = false;
+        //BuildAuxMatrix(this);
         //DebugMatrix(MatrixNode);
     }
+
+    // No necessari
     public void BuildAuxMatrix(Node node)
     {
         if (node.Parent != null)
@@ -52,5 +52,34 @@ public class Node
             text += "\n";
         }
         Debug.Log(text);
+    }
+    public List<Node> GenerateChildren()
+    {
+        List<Node> children = new List<Node>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                if (MatrixNode[i, j] == 0)
+                {
+                    int[,] newMatrix = (int[,])MatrixNode.Clone();
+                    newMatrix[i, j] = Team;
+
+                    Node child = new Node(
+                        parent: this,
+                        team: -Team,
+                        alpha: Alpha,
+                        beta: Beta,
+                        x: i,
+                        y: j,
+                        matrixNode: newMatrix
+                    );
+
+                    children.Add(child);
+                }
+            }
+        }
+        return children;
     }
 }
